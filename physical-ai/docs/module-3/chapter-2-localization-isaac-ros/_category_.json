@@ -1,0 +1,8 @@
+{
+  "label": "Chapter 2: Localization & Navigation with Isaac ROS",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Understanding visual SLAM fundamentals, hardware-accelerated VSLAM pipelines, and sensor fusion for humanoid robot navigation."
+  }
+}

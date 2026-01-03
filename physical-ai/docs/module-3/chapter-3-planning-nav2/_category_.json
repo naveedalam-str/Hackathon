@@ -1,0 +1,8 @@
+{
+  "label": "Chapter 3: Planning & Control with Nav2",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Exploring navigation architecture, path planning for humanoid robots, and integrating perception with motion planning for dynamic stability."
+  }
+}

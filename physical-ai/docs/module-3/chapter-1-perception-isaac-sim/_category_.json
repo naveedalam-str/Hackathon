@@ -1,0 +1,8 @@
+{
+  "label": "Chapter 1: Perception & Synthetic Data with Isaac Sim",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "Exploring how perception forms the foundation of robot intelligence, with focus on synthetic data generation and Isaac Sim capabilities for humanoid robotics."
+  }
+}

@@ -1,0 +1,90 @@
+# API Contracts: Module 3 - The AI-Robot Brain (NVIDIA Isaac™)
+
+**Created**: 2025-12-29
+**Feature**: 1-isaac-robot-brain
+**Status**: Complete
+
+## Content Delivery Contracts
+
+### Module Content Endpoint
+- **Purpose**: Deliver module-level content and metadata
+- **Method**: GET
+- **Path**: `/api/modules/{module_id}`
+- **Request Parameters**:
+  - `module_id` (string, required): Unique identifier for the module
+- **Response**:
+  - `id` (string): Module identifier
+  - `title` (string): Module title
+  - `description` (string): Module description
+  - `chapters` (array): List of chapter objects
+  - `learning_objectives` (array): Module learning objectives
+  - `prerequisites` (array): Module prerequisites
+
+### Chapter Content Endpoint
+- **Purpose**: Deliver chapter-level content and metadata
+- **Method**: GET
+- **Path**: `/api/chapters/{chapter_id}`
+- **Request Parameters**:
+  - `chapter_id` (string, required): Unique identifier for the chapter
+- **Response**:
+  - `id` (string): Chapter identifier
+  - `title` (string): Chapter title
+  - `description` (string): Chapter description
+  - `lessons` (array): List of lesson objects
+  - `position` (integer): Order of chapter in module
+  - `learning_objectives` (array): Chapter learning objectives
+
+### Lesson Content Endpoint
+- **Purpose**: Deliver lesson-level content
+- **Method**: GET
+- **Path**: `/api/lessons/{lesson_id}`
+- **Request Parameters**:
+  - `lesson_id` (string, required): Unique identifier for the lesson
+- **Response**:
+  - `id` (string): Lesson identifier
+  - `title` (string): Lesson title
+  - `content` (string): Lesson content in Markdown format
+  - `position` (integer): Order of lesson in chapter
+  - `learning_objectives` (array): Lesson learning objectives
+  - `prerequisites` (array): Lesson prerequisites
+  - `examples` (array): Lesson examples
+  - `exercises` (array): Lesson exercises
+
+## Docusaurus Integration Contracts
+
+### Navigation Structure
+- **Purpose**: Define navigation structure for sidebar
+- **Format**: JSON object
+- **Properties**:
+  - `module-3` (object): Module 3 navigation entry
+  - `chapters` (array): Array of chapter navigation entries
+  - `lessons` (array): Array of lesson navigation entries with position metadata
+
+### Content Metadata Contract
+- **Purpose**: Define required metadata for each content file
+- **Format**: YAML frontmatter in Markdown files
+- **Required Properties**:
+  - `title` (string): Content title
+  - `sidebar_position` (integer): Position in sidebar navigation
+- **Optional Properties**:
+  - `description` (string): Content description
+  - `keywords` (array): SEO keywords
+  - `authors` (array): Content authors
+
+## Content Validation Contracts
+
+### Content Structure Validation
+- **Purpose**: Validate content structure before integration
+- **Validation Rules**:
+  - Each module must contain exactly 3 chapters
+  - Each chapter must contain exactly 4 lessons
+  - All content must follow specified order: perception → localization & navigation → humanoid motion planning
+  - All content must maintain humanoid-focused perspective
+
+### Technical Accuracy Contract
+- **Purpose**: Ensure content accuracy against official documentation
+- **Validation Requirements**:
+  - All Isaac Sim concepts must align with official NVIDIA Isaac documentation
+  - All Isaac ROS concepts must align with official documentation
+  - All Nav2 concepts must align with official ROS 2 Navigation documentation
+  - All technical terms must match official terminology
