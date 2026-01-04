@@ -36,10 +36,11 @@ const ChatWidget = () => {
 
     try {
       // Call the backend API
-      const response = await fetch('http://localhost:8080/v1/query', {
+      const response = await fetch('https://naveedalamx-naveed-chatbot.hf.space/v1/query', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
         },
         body: JSON.stringify({ query: inputValue })
       });
